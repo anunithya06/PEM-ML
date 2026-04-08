@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recovery of Polymetallic metals from Froth Flotation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f2ea;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      color: #1f6b55;
+      font-size: 48px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 16px;
+      font-size: 22px;
+      color: #374151;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #1f2937;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #7ca08f;
+      box-shadow: 0 0 0 3px rgba(124, 160, 143, 0.18);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 28px;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: #88a999;
+      color: white;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #739584;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .error {
+      color: #b91c1c;
+    }
+
+    .success {
+      color: #166534;
+    }
+
+    .results {
+      margin-top: 30px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .results h2 {
+      margin-top: 0;
+    }
+
+    .result-line {
+      font-size: 20px;
+      margin: 12px 0;
+    }
+
+    .muted {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .range-hint {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 15px;
+        padding: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Recovery of Polymetallic metals from Froth Flotation</h1>
+    <div class="subtitle">Enter flotation process parameters and predict Cu, Zn, and Pb recoveries.</div>
+
+    <form id="predictForm">
+      <h2>Slurry Conditions</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="pH">pH</label>
+          <input type="number" step="any" id="pH" value="9.0" />
+          <span class="range-hint">Dataset range: 5.00 – 12.75</span>
+        </div>
+
+        <div class="field">
+          <label for="Temperature (°C)">Temperature (°C)</label>
+          <input type="number" step="any" id="Temperature (°C)" value="22" />
+          <span class="range-hint">Dataset range: 15.00 – 30.00 °C</span>
+        </div>
+
+        <div class="field">
+          <label for="Grind Size P80 (μm)">Grind Size P80 (μm)</label>
+          <input type="number" step="any" id="Grind Size P80 (μm)" value="75" />
+          <span class="range-hint">Dataset range: 45.00 – 105.71 μm</span>
+        </div>
+
+        <div class="field">
+          <label for="Pulp Density (%)">Pulp Density (%)</label>
+          <input type="number" step="any" id="Pulp Density (%)" value="30" />
+          <span class="range-hint">Dataset range: 22.00 – 37.00 %</span>
+        </div>
+      </div>
+
+      <h2>Reagents</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="Collector Type">Collector Type</label>
+          <select id="Collector Type">
+            <option value="PAX" selected>PAX</option>
+            <option value="SIBX">SIBX</option>
+            <option value="SIPX">SIPX</option>
+            <option value="BK905">BK905</option>
+            <option value="DTP">DTP</option>
+            <option value="EM602">EM602</option>
+            <option value="AERO 3418">AERO 3418</option>
+            <option value="PAX+DTP">PAX+DTP</option>
+            <option value="SIBX+DTP">SIBX+DTP</option>
+            <option value="Xanthate">Xanthate</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="Collector Dosage (g/t)">Collector Dosage (g/t)</label>
+          <input type="number" step="any" id="Collector Dosage (g/t)" value="60" />
+          <span class="range-hint">Dataset range: 20.00 – 130.00 g/t</span>
+        </div>
+
+        <div class="field">
+          <label for="Frother Type">Frother Type</label>
+          <select id="Frother Type">
+            <option value="MIBC" selected>MIBC</option>
+            <option value="Pine Oil">Pine Oil</option>
+            <option value="Dowfroth">Dowfroth</option>
+            <option value="2# oil">2# oil</option>
+            <option value="AF65+AF70">AF65+AF70</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="Frother Dosage (g/t)">Frother Dosage (g/t)</label>
+          <input type="number" step="any" id="Frother Dosage (g/t)" value="30" />
+          <span class="range-hint">Dataset range: 8.00 – 85.00 g/t</span>
+        </div>
+      </div>
+
+      <h2>Depressant & Operating</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="Depressant Type">Depressant Type</label>
+          <select id="Depressant Type">
+            <option value="CuSO4_activator" selected>CuSO4_activator</option>
+            <option value="NaCN">NaCN</option>
+            <option value="Lime">Lime</option>
+            <option value="ZnSO4">ZnSO4</option>
+            <option value="ZnSO4+Lime">ZnSO4+Lime</option>
+            <option value="ZnSO4+Na2SO3">ZnSO4+Na2SO3</option>
+            <option value="ZnSO4+NaCN">ZnSO4+NaCN</option>
+            <option value="Na2S+Na2CO3+ZnSO4">Na2S+Na2CO3+ZnSO4</option>
+            <option value="Na2S+NaHS+ZnSO4">Na2S+NaHS+ZnSO4</option>
+            <option value="Na2S+ZnSO4">Na2S+ZnSO4</option>
+            <option value="EMT-42+ZnSO4">EMT-42+ZnSO4</option>
+            <option value="K2Cr2O7">K2Cr2O7</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="Depressant Dosage (g/t)">Depressant Dosage (g/t)</label>
+          <input type="number" step="any" id="Depressant Dosage (g/t)" value="1000" />
+          <span class="range-hint">Dataset range: 200.00 – 3700.00 g/t</span>
+        </div>
+
+        <div class="field">
+          <label for="Air Flow Rate (L/min)">Air Flow Rate (L/min)</label>
+          <input type="number" step="any" id="Air Flow Rate (L/min)" value="6.0" />
+          <span class="range-hint">Dataset range: 0.90 – 2.50 L/min</span>
+        </div>
+
+        <div class="field">
+          <label for="Conditioning Time (min)">Conditioning Time (min)</label>
+          <input type="number" step="any" id="Conditioning Time (min)" value="5" />
+          <span class="range-hint">Dataset range: 3.00 – 12.00 min</span>
+        </div>
+      </div>
+
+      <h2>Feed Grades</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="Cu Grade (%)">Cu Grade (%)</label>
+          <input type="number" step="any" id="Cu Grade (%)" value="1.2" />
+          <span class="range-hint">Dataset range: 0.45 – 26.10 %</span>
+        </div>
+
+        <div class="field">
+          <label for="Zn Grade (%)">Zn Grade (%)</label>
+          <input type="number" step="any" id="Zn Grade (%)" value="2.5" />
+          <span class="range-hint">Dataset range: 2.10 – 53.50 %</span>
+        </div>
+
+        <div class="field">
+          <label for="Pb Grade (%)">Pb Grade (%)</label>
+          <input type="number" step="any" id="Pb Grade (%)" value="1.8" />
+          <span class="range-hint">Dataset range: 0.93 – 93.20 %</span>
+        </div>
+      </div>
+
+      <button type="submit">Predict Recovery</button>
+      <div id="message" class="message"></div>
+    </form>
+
+    <div class="results">
+      <h2>Recovery Results</h2>
+      <div class="result-line">Cu Recovery: <strong id="cuResult">--</strong>%</div>
+      <div class="result-line">Zn Recovery: <strong id="znResult">--</strong>%</div>
+      <div class="result-line">Pb Recovery: <strong id="pbResult">--</strong>%</div>
+      <div class="muted">Predictions are returned from your local Flask backend using the saved XGBoost pickle models.</div>
+    </div>
+  </div>
+
+  <script>
+    const featureOrder = [
+      "pH",
+      "Collector Type",
+      "Collector Dosage (g/t)",
+      "Frother Type",
+      "Frother Dosage (g/t)",
+      "Depressant Type",
+      "Depressant Dosage (g/t)",
+      "Pulp Density (%)",
+      "Grind Size P80 (μm)",
+      "Temperature (°C)",
+      "Conditioning Time (min)",
+      "Air Flow Rate (L/min)",
+      "Cu Grade (%)",
+      "Zn Grade (%)",
+      "Pb Grade (%)"
+    ];
+
+    document.getElementById("predictForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const message = document.getElementById("message");
+      message.className = "message";
+      message.textContent = "Running prediction...";
+
+      const payload = {};
+      featureOrder.forEach((key) => {
+        const el = document.getElementById(key);
+        payload[key] = el.value;
+      });
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error ? `${data.error}${data.details ? " | " + data.details : ""}` : "Prediction failed");
+        }
+
+        document.getElementById("cuResult").textContent = data.cu_recovery;
+        document.getElementById("znResult").textContent = data.zn_recovery;
+        document.getElementById("pbResult").textContent = data.pb_recovery;
+
+        message.className = "message success";
+        message.textContent = "Prediction completed successfully.";
+      } catch (error) {
+        message.className = "message error";
+        message.textContent = "Prediction failed: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
